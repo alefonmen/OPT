@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle de actividad - PinApp</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+    <h1>PinApp</h1>
+
+    <h2 th:text="${actividad.titulo}"></h2>
+
+    <p th:text="${actividad.descripcion}"></p>
+
+    <p>
+        Lugar:
+        <span th:text="${actividad.lugar}"></span>
+    </p>
+
+    <p>
+        Fecha:
+        <span th:text="${actividad.fecha}"></span>
+    </p>
+
+    <p>
+        Categoría:
+        <span th:text="${actividad.categoria}"></span>
+    </p>
+
+    <h3>
+        Participantes:
+        <span th:text="${actividad.numeroParticipantes}"></span>
+    </h3>
+
+    <h3>¿Quiénes van?</h3>
+
+    <ul>
+        <li th:each="participante : ${actividad.participantes}"
+            th:text="${participante.nombre}">
+        </li>
+    </ul>
+
+    <p th:if="${actividad.numeroParticipantes == 0}">
+        Todavía no hay participantes.
+    </p>
+
+    <!-- Mensaje tras la inscripción -->
+    <p th:if="${mensaje}"
+       th:text="${mensaje}">
+    </p>
+
+    <!-- Formulario de inscripción -->
+    <form th:action="@{/eventos/{id}/inscribir(id=${actividad.id})}"
+          method="post">
+
+        <button type="submit">Me apunto ♡</button>
+
+    </form>
+
+    <p>
+        <a th:href="@{/eventos}">Volver a eventos</a>
+    </p>
+
+</body>
+</html>

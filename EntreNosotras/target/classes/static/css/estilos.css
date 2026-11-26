@@ -1,0 +1,1458 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+:root {
+    --burdeos:        #590800;
+    --naranja:        #D5401A;
+    --rosa:           #FF99D5;
+    --rosa-claro:     #FEC2BE;
+    --crema:          #FFE9E0;
+    --melocoton:      #FFB48A;
+    --blanco:         #FFFFFF;
+    --texto-suave:    #8A4A44;
+    --borde:          #F4C9C2;
+    --exito-fondo:    #FFD9EC;
+    --exito-texto:    #590800;
+
+    --fuente-titulos: 'Fraunces', Georgia, serif;
+    --fuente-texto:   'Poppins', sans-serif;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--burdeos);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+}
+
+a {
+    color: var(--naranja);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font-family: var(--fuente-texto);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. HEADER COMÚN
+   ========================================== */
+
+header {
+    background: var(--crema);
+    padding: 20px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    border-bottom: 2px solid var(--burdeos);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--burdeos);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: var(--burdeos);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--naranja);
+}
+
+nav form {
+    margin: 0;
+}
+
+.salir {
+    background: transparent;
+    color: var(--burdeos);
+
+    border: 2px solid var(--burdeos);
+    border-radius: 999px;
+
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.salir:hover {
+    background: var(--burdeos);
+    color: var(--rosa);
+}
+
+
+/* ==========================================
+   3. CONTENEDORES COMUNES
+   ========================================== */
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.mensaje {
+    background: var(--exito-fondo);
+    color: var(--exito-texto);
+
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   4. BOTONES GENERALES
+   ========================================== */
+
+.boton {
+    display: inline-block;
+
+    background: var(--burdeos);
+    color: var(--rosa);
+
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: var(--naranja);
+    color: var(--blanco);
+}
+
+
+/* ==========================================
+   5. PANEL PRINCIPAL
+   ========================================== */
+
+.pagina-panel {
+    background: var(--crema);
+    color: var(--burdeos);
+}
+
+/* BIENVENIDA */
+
+.pagina-panel .bienvenida {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.pagina-panel .bienvenida h2 {
+    display: inline;
+    background: var(--melocoton);
+    padding: 2px 10px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+    color: var(--burdeos);
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 900;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.pagina-panel .bienvenida p {
+    margin: 14px 0 0;
+    color: var(--burdeos);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* DISTRIBUCIÓN DE TARJETAS */
+
+.pagina-panel .opciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* TARJETAS DE COLOR */
+
+.pagina-panel .tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    gap: 14px;
+    padding: 32px 24px;
+
+    min-width: 0;
+    min-height: 255px;
+
+    background: var(--burdeos);
+    color: var(--blanco);
+    border-radius: 26px;
+    border: none;
+    box-shadow: none;
+
+    transition: transform 0.2s;
+}
+
+.pagina-panel .tarjeta:nth-child(2) {
+    background: var(--naranja);
+}
+
+.pagina-panel .tarjeta:nth-child(3) {
+    background: var(--rosa);
+    color: var(--burdeos);
+}
+
+.pagina-panel .tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+/* ICONOS OPCIONALES */
+
+.pagina-panel .icono-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    border: 2px solid var(--rosa);
+    border-radius: 50%;
+
+    color: var(--rosa);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.pagina-panel .tarjeta h3 {
+    color: var(--rosa);
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.pagina-panel .tarjeta:nth-child(2) h3 {
+    color: var(--rosa-claro);
+}
+
+.pagina-panel .tarjeta:nth-child(3) h3 {
+    color: var(--burdeos);
+}
+
+.pagina-panel .tarjeta p {
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+
+    max-width: 250px;
+    min-height: 0;
+    margin: 0 0 12px;
+}
+
+.pagina-panel .tarjeta .boton {
+    width: 100%;
+    margin-top: auto;
+
+    background: var(--rosa);
+    color: var(--burdeos);
+
+    padding: 12px 18px;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-panel .tarjeta .boton:hover {
+    background: var(--blanco);
+}
+
+.pagina-panel .tarjeta:nth-child(2) .boton {
+    background: var(--rosa-claro);
+    color: var(--naranja);
+}
+
+.pagina-panel .tarjeta:nth-child(3) .boton {
+    background: var(--burdeos);
+    color: var(--rosa);
+}
+
+.pagina-panel .tarjeta:nth-child(3) .boton:hover {
+    background: var(--naranja);
+    color: var(--blanco);
+}
+
+
+/* ==========================================
+   6. INTERESES DE LA COMUNIDAD
+   ========================================== */
+
+.intereses-comunidad {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.intereses-comunidad h2 {
+    color: var(--naranja);
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.intereses-comunidad > p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin: 0;
+}
+
+.rejilla-intereses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.interes {
+    background: var(--blanco);
+    padding: 20px;
+    border: 2px solid var(--burdeos);
+    border-radius: 20px;
+    min-width: 0;
+}
+
+.interes-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.interes-cabecera span {
+    color: var(--burdeos);
+    font-weight: 500;
+}
+
+.interes-cabecera strong {
+    color: var(--naranja);
+    font-family: var(--fuente-titulos);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 10px;
+
+    background: var(--rosa-claro);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-progreso {
+    height: 100%;
+    max-width: 100%;
+    background: var(--naranja);
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   7. PÁGINA DE EVENTOS / PLANES
+   ========================================== */
+
+.pagina-eventos {
+    background: var(--crema);
+    color: var(--burdeos);
+}
+
+.pagina-eventos main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 22px 40px;
+}
+
+/* TÍTULO */
+
+.cabecera-planes h2 {
+    color: var(--naranja);
+    font-size: 30px;
+    font-weight: 900;
+    margin: 0 0 18px;
+}
+
+/* FILTROS */
+
+.filtros-planes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.filtro {
+    display: inline-block;
+
+    background: var(--blanco);
+    color: var(--burdeos);
+
+    padding: 9px 18px;
+
+    border: 2px solid var(--burdeos);
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.filtro:hover {
+    background: var(--rosa-claro);
+}
+
+.filtro.activo {
+    background: var(--burdeos);
+    color: var(--rosa);
+    border-color: var(--burdeos);
+}
+
+/* LISTA */
+
+.lista-planes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-plan {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-height: 125px;
+    padding: 10px;
+
+    background: var(--blanco);
+    border: 2px solid var(--burdeos);
+    border-radius: 22px;
+
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card-plan:hover {
+    box-shadow: 4px 4px 0 var(--rosa);
+    transform: translateY(-2px);
+}
+
+.imagen-plan {
+    flex: 0 0 138px;
+    height: 103px;
+
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--rosa-claro);
+}
+
+.imagen-plan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.informacion-plan {
+    flex: 1;
+    min-width: 0;
+}
+
+.informacion-plan h3 {
+    color: var(--burdeos);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.descripcion-plan {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 3px 0;
+}
+
+.fecha-plan,
+.lugar-plan {
+    color: var(--texto-suave);
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+.fecha-plan span:first-child,
+.lugar-plan span:first-child {
+    margin-right: 5px;
+}
+
+.participantes-plan {
+    margin-top: 3px;
+    color: var(--naranja);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.participantes-plan summary {
+    width: fit-content;
+    cursor: pointer;
+    list-style: none;
+}
+
+.participantes-plan summary::-webkit-details-marker {
+    display: none;
+}
+
+.participantes-plan h4 {
+    margin: 10px 0 4px;
+    font-size: 12px;
+}
+
+.participantes-plan ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.participantes-plan p {
+    margin: 4px 0;
+}
+
+.acciones-planes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.sin-planes {
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* ==========================================
+   8. FORMULARIOS
+   ========================================== */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    color: var(--burdeos);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 2px solid var(--borde);
+    border-radius: 14px;
+
+    background: var(--blanco);
+    color: var(--burdeos);
+
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+    outline: 2px solid var(--rosa);
+    outline-offset: 1px;
+    border-color: var(--burdeos);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   9. TARJETA GENÉRICA Y TABLA
+   ========================================== */
+
+.tarjeta {
+    background: var(--blanco);
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 4px 16px #59080012;
+}
+
+.tabla-resumen {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-resumen th,
+.tabla-resumen td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+}
+
+.tabla-resumen th {
+    font-family: var(--fuente-titulos);
+    color: var(--naranja);
+}
+
+
+/* ==========================================
+   10. RESPONSIVE
+   ========================================== */
+
+@media (max-width: 850px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .pagina-panel .opciones {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .pagina-panel .bienvenida {
+        text-align: center;
+    }
+}
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    main {
+        margin: 24px auto;
+        padding: 0 16px 40px;
+    }
+
+    .contenedor {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .pagina-panel .bienvenida h2 {
+        font-size: 28px;
+    }
+
+    .rejilla-intereses {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-eventos main {
+        margin: 20px auto;
+        padding: 0 14px 30px;
+    }
+
+    .imagen-plan {
+        flex-basis: 95px;
+        height: 95px;
+    }
+
+    .card-plan {
+        gap: 12px;
+    }
+
+    .informacion-plan h3 {
+        font-size: 15px;
+    }
+
+    .descripcion-plan,
+    .fecha-plan,
+    .lugar-plan {
+        font-size: 11px;
+    }
+
+    .filtro {
+        padding: 8px 13px;
+    }
+}
+
+
+.pagina-crear-plan {
+    background: var(--crema);
+    min-height: 100vh;
+}
+
+.pagina-crear-plan main {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+}
+
+.pagina-crear-plan .bienvenida {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.pagina-crear-plan .bienvenida h2 {
+    display: inline;
+    background: var(--rosa);
+    color: var(--burdeos);
+    padding: 2px 12px;
+    border-radius: 5px;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.5;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.pagina-crear-plan .bienvenida p {
+    margin: 14px 0 0;
+    color: var(--burdeos);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pagina-crear-plan .formulario-plan {
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: 26px;
+    padding: 30px;
+}
+
+.pagina-crear-plan .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.pagina-crear-plan .campo label {
+    color: var(--burdeos);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-crear-plan .campo input,
+.pagina-crear-plan .campo textarea,
+.pagina-crear-plan .campo select {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--borde);
+    border-radius: 13px;
+    background: var(--blanco);
+    color: var(--burdeos);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+}
+
+.pagina-crear-plan .campo input::placeholder,
+.pagina-crear-plan .campo textarea::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.85;
+}
+
+.pagina-crear-plan .campo input:focus,
+.pagina-crear-plan .campo textarea:focus,
+.pagina-crear-plan .campo select:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px #FF99D533;
+}
+
+.pagina-crear-plan .campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.pagina-crear-plan .formulario-plan .boton {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px 24px;
+    background: var(--burdeos);
+    color: var(--rosa);
+    border: none;
+    border-radius: 999px;
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.pagina-crear-plan .formulario-plan .boton:hover {
+    background: #7A1108;
+    color: var(--rosa);
+    transform: translateY(-2px);
+}
+
+.pagina-crear-plan .formulario-plan .boton:active {
+    transform: translateY(0);
+}
+
+.pagina-crear-plan .acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.pagina-crear-plan .volver-panel {
+    display: inline-block;
+    background: transparent;
+    color: var(--naranja);
+    border: none;
+    padding: 5px 0;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.pagina-crear-plan .volver-panel:hover {
+    color: var(--burdeos);
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .pagina-crear-plan main {
+        margin: 26px auto;
+        padding: 0 16px 40px;
+    }
+
+    .pagina-crear-plan .bienvenida h2 {
+        font-size: 30px;
+    }
+
+    .pagina-crear-plan .formulario-plan {
+        padding: 22px 18px;
+        border-radius: 22px;
+    }
+}
+
+
+
+.pagina-login {
+    background: var(--crema);
+    min-height: 100vh;
+}
+
+.pagina-login header {
+    background: var(--crema);
+    border-bottom: 2px solid var(--burdeos);
+}
+
+.pagina-login main {
+    width: 100%;
+    max-width: 540px;
+    margin: 45px auto;
+    padding: 0 24px 60px;
+}
+
+.pagina-login .bienvenida {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.pagina-login .bienvenida h2 {
+    display: inline;
+    background: var(--rosa);
+    color: var(--burdeos);
+    padding: 2px 12px;
+    border-radius: 6px;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.5;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.pagina-login .formulario-login {
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: 24px;
+    padding: 30px;
+}
+
+.pagina-login .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.pagina-login .campo label {
+    color: var(--burdeos);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-login .campo input {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    background: var(--blanco);
+    color: var(--burdeos);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+}
+
+.pagina-login .campo input::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.85;
+}
+
+.pagina-login .campo input:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px #FF99D533;
+}
+
+.pagina-login .formulario-login .boton {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 24px;
+    background: var(--burdeos);
+    color: var(--rosa);
+    border: none;
+    border-radius: 999px;
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.pagina-login .formulario-login .boton:hover {
+    background: #7A1108;
+    color: var(--rosa);
+    transform: translateY(-2px);
+}
+
+.pagina-login .formulario-login .boton:active {
+    transform: translateY(0);
+}
+
+.pagina-login .enlaces-login {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--burdeos);
+}
+
+.pagina-login .enlaces-login p {
+    margin: 0 0 18px;
+}
+
+.pagina-login .enlaces-login a {
+    color: var(--naranja);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-login .enlaces-login a:hover {
+    text-decoration: underline;
+}
+
+.pagina-login .volver-eventos {
+    display: inline-block;
+    color: var(--naranja);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pagina-login .mensaje-error {
+    background: #FFE0E0;
+    color: var(--burdeos);
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .pagina-login main {
+        margin: 30px auto;
+        padding: 0 16px 40px;
+    }
+
+    .pagina-login .formulario-login {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .pagina-login .bienvenida h2 {
+        font-size: 30px;
+    }
+}
+
+
+.pagina-registro {
+    background: var(--crema);
+    min-height: 100vh;
+}
+
+.pagina-registro main {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+}
+
+.pagina-registro .bienvenida {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.pagina-registro .bienvenida h2 {
+    display: inline;
+    background: var(--rosa);
+    color: var(--burdeos);
+    padding: 2px 12px;
+    border-radius: 6px;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.5;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.pagina-registro .bienvenida p {
+    margin: 16px 0 0;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.pagina-registro .formulario-registro {
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: 26px;
+    padding: 32px;
+}
+
+.pagina-registro .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.pagina-registro .campo label {
+    color: var(--burdeos);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-registro .campo input:not([type="checkbox"]),
+.pagina-registro .campo select,
+.pagina-registro .campo textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--borde);
+    border-radius: 13px;
+    background: var(--blanco);
+    color: var(--burdeos);
+    font-size: 13px;
+}
+
+.pagina-registro .campo input:focus,
+.pagina-registro .campo select:focus,
+.pagina-registro .campo textarea:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px #FF99D533;
+}
+
+.pagina-registro .campo textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.pagina-registro .grupo-intereses {
+    margin: 25px 0;
+}
+
+.pagina-registro .grupo-intereses h3 {
+    color: var(--burdeos);
+    font-family: var(--fuente-titulos);
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.pagina-registro .grupo-intereses > p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    margin: 0 0 16px;
+}
+
+.pagina-registro .opciones-intereses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagina-registro .opciones-intereses label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 2px solid var(--borde);
+    border-radius: 999px;
+    background: var(--blanco);
+    color: var(--burdeos);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pagina-registro .opciones-intereses label:hover {
+    background: #FFF0F7;
+    border-color: var(--rosa);
+}
+
+.pagina-registro .opciones-intereses input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--burdeos);
+}
+
+.pagina-registro .formulario-registro .boton {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 24px;
+    background: var(--burdeos);
+    color: var(--rosa);
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.pagina-registro .formulario-registro .boton:hover {
+    background: #7A1108;
+    color: var(--rosa);
+    transform: translateY(-2px);
+}
+
+.pagina-registro .enlaces-registro {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--burdeos);
+}
+
+.pagina-registro .enlaces-registro a {
+    color: var(--naranja);
+    font-weight: 600;
+}
+
+.pagina-registro .enlaces-registro a:hover {
+    text-decoration: underline;
+}
+
+.pagina-registro .volver-inicio {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--naranja);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .pagina-registro main {
+        margin: 25px auto;
+        padding: 0 16px 40px;
+    }
+
+    .pagina-registro .formulario-registro {
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+
+    .pagina-registro .bienvenida h2 {
+        font-size: 30px;
+    }
+
+    .pagina-registro .opciones-intereses {
+        gap: 8px;
+    }
+}
+
+
+
+.pagina-registro .mensaje-error {
+    background: #FFE0E0;
+    color: var(--burdeos);
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.pagina-registro .opciones-intereses label:has(input:checked) {
+    background: #FFE4F3;
+    border-color: var(--rosa);
+}
+
+.pagina-registro .opciones-intereses label:focus-within {
+    outline: 2px solid var(--rosa);
+    outline-offset: 2px;
+}
+
+
+.pagina-eventos .lista-planes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pagina-eventos .card-plan {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    width: 100%;
+    min-height: 160px;
+    padding: 18px 26px;
+
+    background: var(--blanco);
+    border: 2px solid var(--burdeos);
+    border-radius: 24px;
+}
+
+.pagina-eventos .imagen-plan {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 115px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--rosa-claro);
+}
+
+.pagina-eventos .imagen-plan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pagina-eventos .informacion-plan {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.pagina-eventos .informacion-plan h3 {
+    margin: 0 0 6px;
+    font-family: var(--fuente-titulos);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--burdeos);
+}
+
+.pagina-eventos .accion-participacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 170px;
+    margin-left: 12px;
+    padding: 0;
+}
+
+.pagina-eventos .accion-participacion form {
+    width: 100%;
+    margin: 0;
+}
+
+.pagina-eventos .boton-apuntarse {
+    display: inline-block;
+    width: 100%;
+
+    padding: 12px 18px;
+
+    background: var(--burdeos);
+    color: var(--rosa);
+
+    border: none;
+    border-radius: 999px;
+
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.pagina-eventos .boton-apuntarse:hover {
+    background: var(--naranja);
+    color: var(--blanco);
+    transform: translateY(-2px);
+}
+
+.pagina-eventos .estado-apuntada {
+    display: inline-block;
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: var(--rosa-claro);
+    color: var(--burdeos);
+
+    border-radius: 999px;
+
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 750px) {
+
+    .pagina-eventos .card-plan {
+        gap: 14px;
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .pagina-eventos .imagen-plan {
+        flex: 0 0 105px;
+        width: 105px;
+        height: 100px;
+    }
+
+    .pagina-eventos .informacion-plan h3 {
+        font-size: 18px;
+    }
+
+    .pagina-eventos .accion-participacion {
+        flex: 0 0 100%;
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+
+    .pagina-eventos .accion-participacion form {
+        width: auto;
+    }
+
+    .pagina-eventos .boton-apuntarse,
+    .pagina-eventos .estado-apuntada {
+        width: auto;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .pagina-eventos .imagen-plan {
+        flex-basis: 85px;
+        width: 85px;
+        height: 90px;
+    }
+
+    .pagina-eventos .card-plan {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .pagina-eventos .informacion-plan h3 {
+        font-size: 16px;
+    }
+}
+

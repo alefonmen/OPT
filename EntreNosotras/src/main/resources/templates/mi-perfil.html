@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Mi rincón - PinApp</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body class="pagina-perfil">
+
+    <header>
+        <h1>EPinApp</h1>
+
+        <nav>
+            <a th:href="@{/panel}">Inicio</a>
+
+            <a th:href="@{/eventos}">Planes</a>
+
+            <a th:href="@{/planes/nuevo}">Crear plan</a>
+
+            <a th:href="@{/mi-perfil}"
+               class="activo">Mi rincón</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="salir">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="bienvenida-perfil">
+
+            <h2>
+                <span class="resaltado-perfil">
+                    Mi rincón
+                </span>
+            </h2>
+
+            <p>
+                Un espacio para ti, tus intereses
+                y todos los planes que compartes.
+            </p>
+
+        </section>
+
+        <div class="contenedor-perfil">
+
+            <div class="columna-personal">
+
+                <section class="tarjeta-perfil">
+
+                    <div class="cabecera-perfil">
+
+                        <div class="avatar-perfil"
+                             aria-hidden="true">
+                            ♡
+                        </div>
+
+                        <h3 th:text="${usuaria.nombre}">
+                            Nombre de la usuaria
+                        </h3>
+
+                    </div>
+
+                    <h4>Mi información</h4>
+
+                    <div class="dato-perfil">
+                        <strong>Correo electrónico</strong>
+
+                        <span th:text="${usuaria.email}">
+                            correo@ejemplo.com
+                        </span>
+                    </div>
+
+                    <div class="dato-perfil">
+                        <strong>Franja de edad</strong>
+
+                        <span th:text="${usuaria.franjaEdad != null and !usuaria.franjaEdad.isEmpty()
+                            ? usuaria.franjaEdad
+                            : 'Prefiero no indicarla'}">
+                            Prefiero no indicarla
+                        </span>
+                    </div>
+
+                    <div class="dato-perfil">
+                        <strong>Sobre mí</strong>
+
+                        <p th:text="${usuaria.descripcion != null and !usuaria.descripcion.isEmpty()
+                            ? usuaria.descripcion
+                            : 'Todavía no has añadido una descripción.'}">
+                            Mi presentación
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="tarjeta-perfil">
+
+                    <h3>Mis intereses</h3>
+
+                    <p>
+                        Las actividades que más
+                        te apetece compartir.
+                    </p>
+
+                    <div class="lista-intereses"
+                         th:if="${interesesPerfil != null and !#lists.isEmpty(interesesPerfil)}">
+
+                        <span class="etiqueta-interes"
+                              th:each="interes : ${interesesPerfil}"
+                              th:text="${interes}">
+                            Cultura
+                        </span>
+
+                    </div>
+
+                    <p th:if="${interesesPerfil == null or #lists.isEmpty(interesesPerfil)}">
+                        Todavía no has seleccionado intereses.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <div class="columna-planes">
+
+                <section class="mis-planes">
+
+                    <h2>Mis planes</h2>
+
+                    <h3 class="subtitulo-planes">
+                        Planes a los que me he apuntado
+                    </h3>
+
+                    <div class="lista-mis-planes"
+                         th:if="${planesApuntados != null and !#lists.isEmpty(planesApuntados)}">
+
+                        <article class="tarjeta-mi-plan"
+                                 th:each="plan : ${planesApuntados}">
+
+                            <div class="informacion-mi-plan">
+
+                                <h4 th:text="${plan.titulo}">
+                                    Tarde de teatro
+                                </h4>
+
+                                <p>
+                                    <span>▦</span>
+                                    <span th:text="${plan.fecha}">
+                                        2026-11-25
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <span>⌖</span>
+                                    <span th:text="${plan.lugar}">
+                                        Teatro Enrique de la Cuadra
+                                    </span>
+                                </p>
+
+                                <span class="estado-apuntada">
+                                    ✓ Te has apuntado
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="sin-planes-perfil"
+                         th:if="${planesApuntados == null or #lists.isEmpty(planesApuntados)}">
+
+                        <p>
+                            Todavía no te has apuntado
+                            a ningún plan.
+                        </p>
+
+                        <a class="boton"
+                           th:href="@{/eventos}">
+                            Descubrir planes
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <section class="mis-planes">
+
+                    <h3 class="subtitulo-planes">
+                        Planes que he creado
+                    </h3>
+
+                    <div class="lista-mis-planes"
+                         th:if="${planesCreados != null and !#lists.isEmpty(planesCreados)}">
+
+                        <article class="tarjeta-mi-plan"
+                                 th:each="plan : ${planesCreados}">
+
+                            <div class="informacion-mi-plan">
+
+                                <h4 th:text="${plan.titulo}">
+                                    Cine juntas
+                                </h4>
+
+                                <p>
+                                    <span>▦</span>
+                                    <span th:text="${plan.fecha}">
+                                        2026-11-28
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <span>⌖</span>
+                                    <span th:text="${plan.lugar}">
+                                        Cineapolis Utrera
+                                    </span>
+                                </p>
+
+                                <span class="estado-creadora">
+                                    Organizado por mí
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="sin-planes-perfil"
+                         th:if="${planesCreados == null or #lists.isEmpty(planesCreados)}">
+
+                        <p>
+                            Todavía no has creado ningún plan.
+                        </p>
+
+                        <a class="boton"
+                           th:href="@{/planes/nuevo}">
+                            Proponer un plan
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-perfil">
+
+            <a th:href="@{/panel}">
+                ← Volver al panel
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

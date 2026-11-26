@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo}">PinApp</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+    <h1 th:text="${titulo}">PinApp</h1>
+
+    <h2 th:text="${mensaje}">Planes que nos unen</h2>
+
+    <p>
+        Bienvenida a nuestra comunidad de mujeres.
+    </p>
+
+    <p>
+        Descubre eventos y actividades en
+        <strong th:text="${ciudad}">Utrera</strong>.
+    </p>
+
+    <h3>¿Qué quieres hacer hoy?</h3>
+
+    <ul>
+        <li>Descubrir eventos</li>
+        <li>Crear un plan</li>
+        <li>Apuntarme a una actividad</li>
+        <li>Consultar mis planes</li>
+    </ul>
+
+</body>
+</html>

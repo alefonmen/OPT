@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+			 
+    <title>Planes en Utrera - PinApp</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/eventos.css}">
+</head>
+
+<body class="pagina-eventos">
+
+    <header>
+
+        <h1>PinApp</h1>
+
+        <nav>
+
+            <a th:href="@{/panel}">Inicio</a>
+
+            <a th:href="@{/eventos}">Planes</a>
+
+            <a th:href="@{/planes/nuevo}">Crear plan</a>
+
+            <a th:href="@{/mi-perfil}">Mi rincón</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="salir" type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="cabecera-planes">
+
+            <h2>Planes en Utrera</h2>
+
+        </section>
+
+		<section class="filtros-planes">
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Todos')}"
+		       th:classappend="${categoriaActiva == 'Todos'} ? ' activo' : ''">
+		        Todos
+		    </a>
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Cultura')}"
+		       th:classappend="${categoriaActiva == 'Cultura'} ? ' activo' : ''">
+		        Cultura
+		    </a>
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Cafes')}"
+		       th:classappend="${categoriaActiva == 'Cafes'} ? ' activo' : ''">
+		        Café
+		    </a>
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Paseos')}"
+		       th:classappend="${categoriaActiva == 'Paseos'} ? ' activo' : ''">
+		        Paseos
+		    </a>
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Talleres')}"
+		       th:classappend="${categoriaActiva == 'Talleres'} ? ' activo' : ''">
+		        Talleres
+		    </a>
+
+		    <a class="filtro"
+		       th:href="@{/eventos(categoria='Bienestar')}"
+		       th:classappend="${categoriaActiva == 'Bienestar'} ? ' activo' : ''">
+		        Bienestar
+		    </a>
+
+		</section>
+
+ 
+        <section class="lista-planes">
+
+            <article class="card-plan"
+                     th:each="actividad : ${actividades}">
+
+                <div class="imagen-plan">
+
+                    <img th:src="${
+                        actividad.categoria == 'Cafés' 
+						? '/img/cafe.jpg'
+                        : actividad.categoria == 'Paseos'
+                        ? '/img/paseo.jpg'
+                        : actividad.categoria == 'Teatro'
+                        ? '/img/teatro.jpg'
+                        : actividad.categoria == 'Cultura'
+                        ? '/img/cultura.jpg'
+                        : actividad.categoria == 'Talleres'
+                        ? '/img/taller.jpg'
+                        : actividad.categoria == 'Bienestar'
+                        ? '/img/bienestar.jpg'
+                        : '/img/plan.jpg'
+                    }"
+                    alt="Imagen ilustrativa del plan">
+
+                </div>
+
+                <div class="informacion-plan">
+
+                    <h3 th:text="${actividad.titulo}">
+                        Paseo por el casco histórico
+                    </h3>
+
+                    <p class="descripcion-plan"
+                       th:text="${actividad.descripcion}">
+                        Un paseo para disfrutar de Utrera.
+                    </p>
+
+                    <p class="fecha-plan">
+
+                        <span>▦</span>
+
+                        <span th:text="${actividad.fecha}">
+                            2026-11-25
+                        </span>
+
+                    </p>
+
+                    
+                    <p class="lugar-plan">
+
+                        <span>⌖</span>
+
+                        <span th:text="${actividad.lugar}">
+                            Plaza del Altozano
+                        </span>
+
+                    </p>
+
+                    <details class="participantes-plan">
+
+                        <summary>
+
+                            <span th:text="${actividad.numeroParticipantes}">
+                                0
+                            </span>
+
+                            participantes
+
+                        </summary>
+
+                        <h4>¿Quiénes van?</h4>
+
+                        <ul>
+                            <li th:each="participante : ${actividad.participantes}"
+                                th:text="${participante.nombre}">
+                                María
+                            </li>
+                        </ul>
+
+                        <p th:if="${#lists.isEmpty(actividad.participantes)}">
+                            Todavía no hay participantes.
+                        </p>
+
+                    </details>
+
+                </div>
+				
+				
+				<div class="accion-participacion">
+
+				    <form th:if="${usuariaId != null
+				                  and !#lists.contains(
+				                      inscripcionesUsuaria, actividad.id
+				                  )}"
+				          th:action="@{/eventos/{id}/inscribir(id=${actividad.id})}"
+				          method="post">
+
+				        <button type="submit" class="boton-apuntarse">
+				            Me apunto
+				        </button>
+
+				    </form>
+
+				    <span class="estado-apuntada"
+				          th:if="${usuariaId != null
+				                  and #lists.contains(
+				                      inscripcionesUsuaria, actividad.id
+				                  )}">
+
+				        ✓ Te has apuntado
+
+				    </span>
+
+				    <a class="boton-apuntarse" th:if="${usuariaId == null}"
+				       th:href="@{/login}">
+
+				        Me apunto
+
+				    </a>
+
+				</div>
+
+
+            </article>
+
+        </section>
+
+        <!-- MENSAJE SI NO HAY PLANES -->
+        <p class="sin-planes"
+           th:if="${#lists.isEmpty(actividades)}">
+            Todavía no hay planes disponibles.
+        </p>
+
+        <!-- BOTONES INFERIORES -->
+        <div class="acciones-planes">
+
+            <a class="boton" th:href="@{/panel}">
+                Volver al panel
+            </a>
+
+            <a class="boton" th:href="@{/planes/nuevo}">
+                + Crear un plan
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Proponer un plan - PinApp</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body class="pagina-crear-plan">
+
+    <header>
+        <h1>PinApp</h1>
+
+        <nav>
+            <a th:href="@{/panel}">Inicio</a>
+            <a th:href="@{/eventos}">Agenda</a>
+            <a th:href="@{/mi-perfil}">Mi rincón</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="salir">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="bienvenida">
+
+            <h2>Propón un plan</h2>
+
+            <p>
+                Comparte una actividad con otras mujeres.
+            </p>
+
+        </section>
+
+        <section class="formulario-plan">
+
+            <p class="mensaje"
+               th:if="${error}"
+               th:text="${error}">
+            </p>
+
+            <form th:action="@{/planes/nuevo}" method="post">
+
+                <div class="campo">
+                    <label for="titulo">
+                        Título del plan *
+                    </label>
+
+                    <input type="text"
+                           id="titulo"
+                           name="titulo"
+                           th:value="${titulo}"
+                           placeholder="Ej. Cine juntas"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">
+                        Descripción
+                    </label>
+
+                    <textarea id="descripcion"
+                              name="descripcion"
+                              rows="4"
+                              th:text="${descripcion}"
+                              placeholder="¿Qué os apetece hacer?"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="lugar">
+                        Lugar *
+                    </label>
+
+                    <input type="text"
+                           id="lugar"
+                           name="lugar"
+                           th:value="${lugar}"
+                           placeholder="Ej. Teatro de Utrera"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">
+                        Fecha *
+                    </label>
+
+                    <input type="date"
+                           id="fecha"
+                           name="fecha"
+                           th:value="${fecha}"
+                           th:attr="min=${fechaMinima}"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="puntoEncuentro">
+                        Punto de encuentro
+                    </label>
+
+                    <input type="text"
+                           id="puntoEncuentro"
+                           name="puntoEncuentro"
+                           th:value="${puntoEncuentro}"
+                           placeholder="Ej. Entrada principal">
+                </div>
+
+                <button type="submit" class="boton">
+                    Publicar plan
+                </button>
+
+            </form>
+
+        </section>
+
+        <div class="acciones">
+            <a th:href="@{/panel}" class="volver-panel">
+                ← Volver al panel
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registro - PinApp</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/estilos.css}">
+</head>
+
+<body class="pagina-registro">
+
+    <header>
+        <h1>PinApp </h1>
+    </header>
+
+    <main>
+
+        <section class="bienvenida">
+
+            <h2>Crea tu cuenta</h2>
+
+            <p>
+                Conoce mujeres, comparte planes
+                y descubre Utrera.
+            </p>
+
+        </section>
+
+        <section class="formulario-registro">
+
+            <p class="mensaje-error"
+               th:if="${error}"
+               th:text="${error}">
+            </p>
+
+            <form th:action="@{/registro}" method="post">
+
+                <div class="campo">
+
+                    <label for="nombre">Nombre *</label>
+
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           th:value="${nombre}"
+                           placeholder="¿Cómo te llamas?"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="email">
+                        Correo electrónico *
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           th:value="${email}"
+                           placeholder="Introduce tu correo"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="password">
+                        Contraseña *
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           minlength="8"
+                           placeholder="Mínimo 8 caracteres"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="franjaEdad">
+                        Franja de edad (opcional)
+                    </label>
+
+                    <select id="franjaEdad"
+                            name="franjaEdad">
+
+                        <option value="">
+                            Prefiero no indicarla
+                        </option>
+
+                        <option value="18-29"
+                                th:selected="${franjaEdad == '18-29'}">
+                            18-29 años
+                        </option>
+
+                        <option value="30-44"
+                                th:selected="${franjaEdad == '30-44'}">
+                            30-44 años
+                        </option>
+
+                        <option value="45-59"
+                                th:selected="${franjaEdad == '45-59'}">
+                            45-59 años
+                        </option>
+
+                        <option value="60+"
+                                th:selected="${franjaEdad == '60+'}">
+                            60 años o más
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="grupo-intereses">
+
+                    <h3>¿Qué te apetece compartir?</h3>
+
+                    <p>
+                        Selecciona todos los intereses
+                        que quieras.
+                    </p>
+
+                    <div class="opciones-intereses">
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Cultura">
+                            Cultura
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Café y conversación">
+                            Café y conversación
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Naturaleza">
+                            Naturaleza
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Cine">
+                            Cine
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Talleres">
+                            Talleres
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="intereses"
+                                   value="Paseos">
+                            Paseos
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="descripcion">
+                        Sobre ti (opcional)
+                    </label>
+
+                    <textarea id="descripcion"
+                              name="descripcion"
+                              rows="4"
+                              th:text="${descripcion}"
+                              placeholder="Cuéntanos un poquito sobre ti..."></textarea>
+
+                </div>
+
+                <button type="submit" class="boton">
+                    Crear mi cuenta
+                </button>
+
+            </form>
+
+        </section>
+
+        <div class="enlaces-registro">
+
+            <p>
+                ¿Ya tienes cuenta?
+
+                <a th:href="@{/login}">
+                    Inicia sesión
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

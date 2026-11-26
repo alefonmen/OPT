@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi panel - PinApp</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body class="pagina-panel">
+
+    <header>
+        <h1>PinApp</h1>
+
+        <nav>
+            <a th:href="@{/panel}">Inicio</a>
+            <a th:href="@{/eventos}">Agenda</a>
+            <a th:href="@{/mi-perfil}">Mi rincón</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="salir" type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Confirmación del registro -->
+        <p class="mensaje"
+           th:if="${mensaje}"
+           th:text="${mensaje}">
+        </p>
+
+        <!-- Bienvenida personalizada -->
+        <section class="bienvenida">
+
+            <h2>
+                ¡Bienvenida,
+                <span th:text="${usuaria.nombre}">Usuaria</span>!
+            </h2>
+
+            <p>
+                Tu próximo plan puede empezar aquí.
+                Descubre actividades en Utrera y
+                encuentra mujeres con quienes compartirlas.
+            </p>
+
+        </section>
+
+        <!-- Opciones principales -->
+        <section class="opciones">
+
+            <article class="tarjeta">
+                <h3>Descubrir planes</h3>
+
+                <p>
+                    Consulta la agenda cultural y encuentra
+                    compañía para las actividades.
+                </p>
+
+                <a class="boton" th:href="@{/eventos}">
+                    Explorar actividades
+                </a>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Crear un plan</h3>
+
+                <p>
+                    ¿Te apetece un café, un paseo o una
+                    exposición? Propón un encuentro.
+                </p>
+
+                <a class="boton" th:href="@{/planes/nuevo}">
+                    Proponer un plan
+                </a>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Mi rincón</h3>
+
+                <p>
+                    Consulta tu información personal,
+                    tus intereses y tu franja de edad.
+                </p>
+
+                <a class="boton" th:href="@{/mi-perfil}">
+                    Ver mi perfil
+                </a>
+            </article>
+
+        </section>
+
+        <section class="intereses-comunidad">
+
+            <h2>Lo que nos une ♡</h2>
+
+            <p>
+                Descubre los intereses que compartimos
+                en nuestra comunidad.
+            </p>
+
+            <div class="rejilla-intereses">
+
+                <div class="interes"
+                     th:each="i : ${#numbers.sequence(0, 5)}">
+
+                    <div class="interes-cabecera">
+
+                        <span th:text="${nombresIntereses[i]}">
+                            Cultura
+                        </span>
+
+                        <strong th:text="${interesesComunidad[i][0]}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="barra-fondo">
+
+                        <div class="barra-progreso"
+                             th:style="|width: ${totalUsuarias > 0 ? interesesComunidad[i][0] * 100 / totalUsuarias : 0}%|">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

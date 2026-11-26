@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión - PinApp</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/estilos.css}">
+</head>
+
+<body class="pagina-login">
+
+    <header>
+        <h1>PinApp</h1>
+    </header>
+
+    <main>
+
+        <section class="bienvenida">
+            <h2>¡Conecta!</h2>
+        </section>
+
+        <section class="formulario-login">
+
+            <p class="mensaje-error" th:if="${error}" th:text="${error}"></p>
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="campo">
+                    <label for="email">
+                        Correo electrónico
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Introduce tu correo"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Introduce tu contraseña"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <button type="submit" class="boton">Entrar</button>
+
+            </form>
+
+        </section>
+
+        <div class="enlaces-login">
+
+            <p>
+                ¿No tienes cuenta?
+                <a th:href="@{/registro}">
+                    Regístrate
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
